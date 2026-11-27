@@ -17,9 +17,6 @@ Write the Windows commands / batch file . Save each script in a file with a .bat
 
 Execute the necessary commands/batch file for the desired output. 
 
-
-
-
 # WINDOWS COMMANDS:
 ## Exercise 1: Basic Directory and File Operations
 Create a directory named "my-folder"
@@ -65,12 +62,15 @@ Compare the file hello.txt and rose.txt
 ## Exercise 2: Advanced Batch Scripting
 Create a batch file named on the desktop. The batch file need to have a variable assigned with a desired name for ex. name="John" and display as "Hello, John".
 
-
-
-
+```
+#!/bin/bash
+name="John"
+echo "Hello, $name"
+```
 
 ## OUTPUT
 
+<img width="451" height="113" alt="image" src="https://github.com/user-attachments/assets/ecc4fc2a-9de5-4b3b-978f-94a985b83ae7" />
 
 
 Create a batch file  on the desktop that checks whether a user-input number is odd or not. The script should:
@@ -80,22 +80,57 @@ Display whether the number is odd or not.
 Ask the user if they want to check another number.
 Repeat the process if the user enters Y, and exit with a thank-you message if the user enters N.
 Handle invalid inputs for the continuation prompt (Y/N) gracefully.
+```
+#!/bin/bash
 
+while true
+do
+    read -p "Enter a number: " num
 
+    if (( num % 2 == 0 ))
+    then
+        echo "The number is Even."
+    else
+        echo "The number is Odd."
+    fi
+
+    while true
+    do
+        read -p "Check another number? (Y/N): " choice
+
+        case "$choice" in
+            [Yy]) break ;;
+            [Nn])
+                echo "Thank you!"
+                exit 0
+                ;;
+            *)
+                echo "Invalid input! Enter Y or N."
+                ;;
+        esac
+    done
+done
+```
 
 ## OUTPUT
-
-
+<img width="637" height="186" alt="image" src="https://github.com/user-attachments/assets/8e0b145a-0a02-42d8-a64c-5cc5e5e64d6c" />
 
 
 Write a batch file that uses a FOR loop to iterate over a sequence of numbers (1 to 5) and displays each number with the label Number:. The output should pause at the end.
 
+```
+#!/bin/bash
 
+for i in {1..5}
+do
+    echo "Number: $i"
+done
 
-
+read -p "Press Enter to continue..."
+```
 ## OUTPUT
 
-
+<img width="548" height="167" alt="image" src="https://github.com/user-attachments/assets/86d9bff9-2317-4a9f-9bc0-737747e183cc" />
 
 
 Write a batch script to check whether a file named sample.txt exists in the current directory. If the file exists, display the message sample.txt exists. Otherwise, display sample.txt does not exist. Pause the script at the end to view the result.
@@ -106,7 +141,20 @@ Make sure the script works for files located in the same directory as the batch 
 Use pause to keep the command window open after displaying the message.
 Expected Output (if the file exists):
 
+```
+#!/bin/bash
+
+if [ -f sample.txt ]
+then
+    echo "sample.txt exists"
+else
+    echo "sample.txt does not exist"
+fi
+
+read -p "Press Enter to continue..."
+```
 ## OUTPUT
+<img width="526" height="135" alt="image" src="https://github.com/user-attachments/assets/04095015-8174-44cc-99ce-4930536dc268" />
 
 
 Write a batch script that displays a simple menu with three options:
@@ -118,7 +166,7 @@ The script should repeatedly display the menu until the user chooses to exit. Us
 
 ## OUTPUT
 
-
+<img width="435" height="286" alt="image" src="https://github.com/user-attachments/assets/d178cd4d-0b8c-4c31-8155-6f6830fab706" />
 
 # RESULT:
 The commands/batch files are executed successfully.
